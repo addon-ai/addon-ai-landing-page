@@ -142,7 +142,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL ?? 'jiliar.silgado@gmail.com';
+  const to = process.env.CONTACT_TO_EMAIL ?? 'jiliar.silgado@addonai.biz';
   const from = process.env.RESEND_FROM_EMAIL;
 
   if (!apiKey || !from) {

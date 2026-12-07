@@ -67,7 +67,7 @@ export function Footer() {
           <div>
             <h4 className={styles.columnTitle}>Contacto</h4>
             <ul style={{ listStyle: 'none', padding: 0 }}>
-              <li style={{ marginBottom: 10 }}><a href="mailto:jiliar.silgado@gmail.com" className={styles.columnLink}>jiliar.silgado@gmail.com</a></li>
+              <li style={{ marginBottom: 10 }}><a href="mailto:jiliar.silgado@addonai.biz" className={styles.columnLink}>jiliar.silgado@addonai.biz</a></li>
               <li style={{ marginBottom: 10 }}><a href="tel:+573016733590" className={styles.columnLink}>+57 301 673 3590</a></li>
               <li style={{ marginBottom: 10 }}><span className={styles.columnLink}>Cartagena, Colombia</span></li>
             </ul>
