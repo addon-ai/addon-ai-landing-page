@@ -15,6 +15,8 @@ export default defineConfig({
     // Without this, Vercel's toolchain dropped the unprefixed property and
     // kept only `-webkit-backdrop-filter`, breaking the glass blur in
     // browsers that don't honor the prefixed form.
+    // In CSS sources, declare `-webkit-backdrop-filter` BEFORE
+    // `backdrop-filter`: the reverse order drops the unprefixed property.
     cssTarget: ['chrome90', 'firefox90', 'safari15', 'edge90'],
   },
 })

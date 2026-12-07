@@ -53,8 +53,8 @@
     var(--bg);
   /* Opaque base means the inherited 40px blur has nothing left to sample.
      Drop it: pure GPU saving on mobile, no visual change. */
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* ── Close button ───────────────────────────────────────────────────────── */
