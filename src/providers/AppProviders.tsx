@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, StaticRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { startLenis } from '@/lib/lenis'
 
@@ -15,18 +15,22 @@ const queryClient = new QueryClient({
 
 interface AppProvidersProps {
   children: ReactNode
+  /** Set only by the build-time prerender, where there is no browser history. */
+  serverLocation?: string | undefined
 }
 
-export function AppProviders({ children }: AppProvidersProps) {
+export function AppProviders({ children, serverLocation }: AppProvidersProps) {
   useEffect(() => {
     startLenis()
   }, [])
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        {children}
-      </BrowserRouter>
+      {serverLocation === undefined ? (
+        <BrowserRouter>{children}</BrowserRouter>
+      ) : (
+        <StaticRouter location={serverLocation}>{children}</StaticRouter>
+      )}
     </QueryClientProvider>
   )
 }

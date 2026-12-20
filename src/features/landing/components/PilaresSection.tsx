@@ -73,8 +73,8 @@ export function PilaresSection() {
             const isRight = p.align === 'right'
 
             return (
-              <div key={p.num} className={styles.pilarCard}>
-                <img src={p.img} alt={p.tag} className={styles.pilarImage} />
+              <div key={p.num} className={styles.pilarCard} style={{ '--accent': p.color } as React.CSSProperties}>
+                <img src={p.img} alt={p.tag} width={1600} height={900} loading="lazy" decoding="async" className={styles.pilarImage} />
                 <div className={isRight ? `${styles.pilarOverlay} ${styles.overlayRight}` : `${styles.pilarOverlay} ${styles.overlayLeft}`} />
 
                 <div className={isRight ? styles.contentRight : styles.contentLeft}>
@@ -95,7 +95,7 @@ export function PilaresSection() {
 
                   <div className={isRight ? styles.chipWrapRight : styles.chipWrap}>
                     {p.chips.map((chip) => (
-                      <span key={chip} className={shared.aiChip} style={{ background: p.bgColor, color: p.color }}>
+                      <span key={chip} className={`${shared.aiChip} ${styles.chip}`} style={{ background: p.bgColor, color: p.color }}>
                         {chip}
                       </span>
                     ))}

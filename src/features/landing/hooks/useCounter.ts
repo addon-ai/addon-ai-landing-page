@@ -8,7 +8,8 @@ interface UseCounterOptions {
 }
 
 export function useCounter({ target, suffix = '', decimal = false, duration = 2000 }: UseCounterOptions) {
-  const [display, setDisplay] = useState(decimal ? '0.0' : '0')
+  // Starts at the final value so the prerendered HTML carries the real figure.
+  const [display, setDisplay] = useState((decimal ? target.toFixed(1) : target.toString()) + suffix)
   const [hasAnimated, setHasAnimated] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 

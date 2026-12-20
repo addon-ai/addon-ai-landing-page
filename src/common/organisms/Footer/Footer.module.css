@@ -107,13 +107,17 @@
   font-size: var(--fs-body);
   font-weight: var(--fw-medium);
   color: var(--text);
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+  line-height: var(--lh-body);
   letter-spacing: var(--ls-heading);
 }
 
 /* ── Column link ────────────────────────────────────────────────────────── */
 
 .columnLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--fs-footer);
   color: var(--text);
   text-decoration: none;

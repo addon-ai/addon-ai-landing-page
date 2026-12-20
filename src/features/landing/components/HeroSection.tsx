@@ -250,7 +250,7 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className={`min-h-screen flex items-center ${styles.section}`}>
+    <section id="inicio" ref={sectionRef} className={`min-h-screen flex items-center ${styles.section}`}>
       <DitherBanner />
 
       <div className={`${shared.wrap} ${styles.wrapInner}`}>
@@ -260,6 +260,8 @@ export function HeroSection() {
               <img
                 src="/logos/logo-horizontal-full-primary.svg"
                 alt="Addon.ai"
+                width={445}
+                height={184}
                 className={styles.heroLogo}
               />
             </div>
@@ -322,6 +324,8 @@ export function HeroSection() {
                 <img
                   src="/logos/logo-horizontal-full-primary.svg"
                   alt="Addon.ai"
+                  width={445}
+                  height={184}
                   className={styles.heroLogo}
                 />
               </div>

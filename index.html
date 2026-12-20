@@ -1,8 +1,20 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050a14" />
+    <script>
+      // Apply the saved theme before first paint of the prerendered page.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch (e) {}
+    </script>
+    <noscript>
+      <style>[class*='reveal'] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -22,7 +34,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Addon.ai Enterprise" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:url" content="https://addonai.biz/" />
     <meta property="og:title" content="Addon.ai | Software, Datos e IA para Empresas" />
     <meta
@@ -59,12 +71,17 @@
           {
             "@type": "Organization",
             "@id": "https://addonai.biz/#organization",
-            "name": "Addon.ai Enterprise",
-            "alternateName": "Addon.ai",
+            "name": "Addon AI Enterprise",
+            "alternateName": [
+              "Addon.ai Enterprise",
+              "Addon.ai"
+            ],
             "url": "https://addonai.biz/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://addonai.biz/logos/logo-horizontal-primary.svg"
+              "url": "https://addonai.biz/icons/icon-512.png",
+              "width": 512,
+              "height": 512
             },
             "image": "https://addonai.biz/og/addon-ai-og.png",
             "description": "Addon.ai ofrece servicios empresariales de software, datos e inteligencia artificial aplicada, con especialización en agentes de IA, IA generativa, RAG y MLOps/LLMOps.",
@@ -78,13 +95,27 @@
               "RAG",
               "MLOps",
               "LLMOps"
-            ]
+            ],
+            "telephone": "+573059253150",
+            "email": "jiliar.silgado@addonai.biz",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Cartagena de Indias",
+              "addressCountry": "CO"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "telephone": "+573059253150",
+              "email": "jiliar.silgado@addonai.biz",
+              "availableLanguage": "es"
+            }
           },
           {
             "@type": "WebSite",
             "@id": "https://addonai.biz/#website",
             "url": "https://addonai.biz/",
-            "name": "Addon.ai Enterprise",
+            "name": "Addon AI Enterprise",
             "description": "Servicios empresariales en español para diseñar y desarrollar agentes de IA, IA aplicada y generativa, RAG y MLOps/LLMOps.",
             "inLanguage": "es",
             "publisher": {
@@ -118,6 +149,18 @@
               },
               {
                 "@id": "https://addonai.biz/#service-mlops-llmops"
+              },
+              {
+                "@id": "https://addonai.biz/#service-consulting"
+              },
+              {
+                "@id": "https://addonai.biz/#service-custom-development"
+              },
+              {
+                "@id": "https://addonai.biz/#service-data-analytics"
+              },
+              {
+                "@id": "https://addonai.biz/#service-managed-services"
               }
             ],
             "inLanguage": "es"
@@ -168,6 +211,46 @@
             "name": "MLOps y LLMOps",
             "serviceType": "MLOps/LLMOps",
             "description": "Diseñamos prácticas de MLOps y LLMOps para desplegar y operar soluciones de IA en producción.",
+            "provider": {
+              "@id": "https://addonai.biz/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://addonai.biz/#service-consulting",
+            "name": "Consultoría Estratégica",
+            "serviceType": "Consultoría Estratégica",
+            "description": "Diagnóstico y hoja de ruta",
+            "provider": {
+              "@id": "https://addonai.biz/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://addonai.biz/#service-custom-development",
+            "name": "Desarrollo a Medida",
+            "serviceType": "Desarrollo a Medida",
+            "description": "Microservicios, APIs y agentes de IA",
+            "provider": {
+              "@id": "https://addonai.biz/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://addonai.biz/#service-data-analytics",
+            "name": "Data & Analytics",
+            "serviceType": "Data & Analytics",
+            "description": "Ingeniería de datos y dashboards interactivos",
+            "provider": {
+              "@id": "https://addonai.biz/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://addonai.biz/#service-managed-services",
+            "name": "Managed Services",
+            "serviceType": "Managed Services",
+            "description": "Monitoreo 24/7 y SLA garantizado",
             "provider": {
               "@id": "https://addonai.biz/#organization"
             }

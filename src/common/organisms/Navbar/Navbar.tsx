@@ -2,7 +2,6 @@ import { useThemeStore } from '@/features/landing/store/useThemeStore'
 import { useMenuStore } from '@/features/landing/store/useMenuStore'
 import { useSmoothScroll } from '@/common/hooks/useSmoothScroll'
 import { Button } from '@/common/atoms/Button'
-import shared from '@/styles/shared.module.css'
 import styles from './Navbar.module.css'
 
 const NAV_LINKS = [
@@ -21,7 +20,7 @@ interface NavbarProps {
 
 export function Navbar({ showCasosSection }: NavbarProps) {
   const { mode, toggle } = useThemeStore()
-  const { open } = useMenuStore()
+  const { isOpen, open } = useMenuStore()
   const { scrollToSection } = useSmoothScroll()
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -35,8 +34,10 @@ export function Navbar({ showCasosSection }: NavbarProps) {
 
   return (
     <nav className={styles.navGlass} data-nav="glass">
-      <div className={`${shared.wrap} ${styles.navInner}`}>
-        <div className={styles.navCenter}>
+      <div className={styles.navInner}>
+          <a href="#inicio" className={styles.brand} onClick={(e) => handleNavClick(e, '#inicio')}>
+            <img src="/logos/logo-icon-primary-compact.svg" alt="Addon.ai, inicio" width={36} height={23} />
+          </a>
           {/* Desktop nav */}
           <div className={styles.desktopNav}>
             {visibleNavLinks.map((link) => (
@@ -59,7 +60,7 @@ export function Navbar({ showCasosSection }: NavbarProps) {
             <button
               className={styles.themeBtn}
               onClick={toggle}
-              aria-label="Toggle theme"
+              aria-label="Cambiar tema"
             >
               {mode === 'dark' ? '\u2600' : '\u263E'}
             </button>
@@ -69,7 +70,9 @@ export function Navbar({ showCasosSection }: NavbarProps) {
               id="menuToggle"
               className={styles.mobileToggle}
               onClick={open}
-              aria-label="Menu"
+              aria-label="Abrir menú"
+              aria-controls="mobileMenu"
+              aria-expanded={isOpen}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <line x1="3" y1="6" x2="21" y2="6" />
@@ -78,7 +81,6 @@ export function Navbar({ showCasosSection }: NavbarProps) {
               </svg>
             </button>
           </div>
-        </div>
       </div>
     </nav>
   )

@@ -17,37 +17,65 @@
   display: block;
 }
 
-/* ── Menu panel (slide-in from right) ───────────────────────────────────── */
+/* ── Menu panel (floating glass panel under the header inset) ───────────── */
 
 .menuContent {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: min(300px, 100vw);
-  height: 100vh;
-  max-height: 100dvh;
+  top: 12px;
+  right: 12px;
+  width: min(320px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
   z-index: 60;
-  transform: translateX(100%);
-  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  padding: 72px clamp(20px, 6vw, 32px) 32px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s, visibility 0s 0.3s;
+  padding: 68px clamp(20px, 6vw, 32px) 24px;
   display: flex;
   flex-direction: column;
-  gap: clamp(18px, 4vh, 24px);
+  gap: 4px;
   overflow-y: auto;
-  border-radius: 0;
+  overscroll-behavior: contain;
 }
 
 .menuOpen {
-  transform: translateX(0);
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
 }
 
-/* The drawer is opaque so the nav links never fight the animated background. */
+@media (max-width: 640px) {
+  .menuContent {
+    top: 8px;
+    right: 8px;
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}
+
 [data-theme] .menuContent {
-  background: var(--bg);
-  /* Opaque base means the inherited 40px blur has nothing left to sample.
-     Drop it: pure GPU saving on mobile, no visual change. */
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  border-radius: 22px;
+  border-color: var(--glass-edge);
+  background: var(--glass-sheen), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme] .menuContent {
+    background: var(--card-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme] .menuContent {
+    background: var(--card-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* ── Close button ───────────────────────────────────────────────────────── */
@@ -84,6 +112,10 @@
 /* ── Nav links inside menu ──────────────────────────────────────────────── */
 
 .menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
   font-size: var(--fs-body);
   color: var(--text);
   text-decoration: none;
@@ -92,7 +124,8 @@
 /* ── Divider above the CTA ──────────────────────────────────────────────── */
 
 .menuDivider {
-  padding-top: 24px;
+  margin-top: 8px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -100,12 +133,3 @@
 [data-theme='light'] .menuDivider {
   border-top-color: rgba(22, 58, 101, 0.14);
 }
-
-/* ── Tablets ──────────────────────────────────────────────────────────────
-   No tablet-specific rules on purpose: the drawer that opens on a tablet is
-   the same component the phone opens, so it must look identical. A previous
-   block overrode link size (16px), CTA size (12px) and stranded the CTA at the
-   bottom with margin-top:auto, which on a 1067px-tall screen left a dead gap
-   above it and a comically small button on a 12" panel. The Navbar decides WHO
-   gets the drawer; this file decides how it looks, and the answer is the same
-   for every size. */

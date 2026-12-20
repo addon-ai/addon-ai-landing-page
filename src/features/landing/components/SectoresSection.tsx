@@ -63,7 +63,7 @@ export function SectoresSection() {
               <GlassCard key={s.name} className={isImageLeft ? styles.panelLeftImage : styles.panelRightImage}>
                 {isImageLeft && (
                   <div className={styles.imgWrap}>
-                    <img src={s.img} alt={s.name} className={styles.imgFill} />
+                    <img src={s.img} alt={s.name} width={1200} height={800} loading="lazy" decoding="async" className={styles.imgFill} />
                     <div className={styles.imgOverlayLeft} />
                     <span className={styles.tagBadgeLeft} style={{ background: s.tagBg }}>{s.tag}</span>
                   </div>
@@ -88,7 +88,7 @@ export function SectoresSection() {
                 </div>
                 {!isImageLeft && (
                   <div className={styles.imgWrap}>
-                    <img src={s.img} alt={s.name} className={styles.imgFill} />
+                    <img src={s.img} alt={s.name} width={1200} height={800} loading="lazy" decoding="async" className={styles.imgFill} />
                     <div className={styles.imgOverlayRight} />
                     <span className={styles.tagBadgeRight} style={{ background: s.tagBg }}>{s.tag}</span>
                   </div>

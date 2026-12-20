@@ -1,5 +1,5 @@
 import { useMenuStore } from '@/features/landing/store/useMenuStore'
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useSmoothScroll } from '@/common/hooks/useSmoothScroll'
 import { Button } from '@/common/atoms/Button'
 import shared from '@/styles/shared.module.css'
@@ -40,6 +40,15 @@ export function MobileMenu({ showCasosSection, onNavClick }: MobileMenuProps) {
     onNavClick?.()
   }, [close, onNavClick])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, handleClose])
+
   return (
     <>
       <div
@@ -51,11 +60,12 @@ export function MobileMenu({ showCasosSection, onNavClick }: MobileMenuProps) {
         className={`${shared.liquidGlassStrong} ${styles.menuContent} ${isOpen ? styles.menuOpen : ''}`}
         id="mobileMenu"
         data-glass="liquid-strong"
+        data-lenis-prevent
       >
         <button
           className={styles.closeBtn}
           onClick={handleClose}
-          aria-label="Close"
+          aria-label="Cerrar menú"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <line x1="18" y1="6" x2="6" y2="18" />

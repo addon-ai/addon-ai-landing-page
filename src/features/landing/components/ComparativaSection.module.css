@@ -114,3 +114,41 @@
     padding: 12px 14px;
   }
 }
+
+/* Phones: each criterion becomes its own block with the two answers side by
+   side under the "Addon AI / Big Four" header, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  .table {
+    display: block;
+    min-width: 0;
+  }
+
+  .table thead,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .table th:first-child {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    width: auto;
+    padding: 6px 8px;
+    border-top: none;
+    overflow-wrap: anywhere;
+  }
+
+  .table td:first-child {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid rgba(var(--line-rgb), 0.14);
+    font-size: var(--fs-small);
+  }
+}

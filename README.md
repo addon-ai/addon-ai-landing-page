@@ -61,7 +61,7 @@ npm install
 # Dev server (http://localhost:5173)
 npm run dev
 
-# Build producción
+# Build producción (incluye el prerender del HTML: scripts/prerender.mjs)
 npm run build
 
 # Type check
