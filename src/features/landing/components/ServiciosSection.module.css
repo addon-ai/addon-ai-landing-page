@@ -20,7 +20,7 @@
 }
 
 .title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: var(--fs-h2);
   color: var(--text);
   margin-bottom: 16px;
 }
@@ -47,22 +47,22 @@
 }
 
 .cardTitle {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--fs-h3-sm);
+  font-weight: var(--fw-medium);
   color: var(--text);
   margin-bottom: 8px;
 }
 
 .cardDesc {
-  font-size: 13px;
+  font-size: var(--fs-body-sm);
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: var(--lh-body);
 }
 
 .tag {
   display: inline-block;
   padding: 4px 12px;
-  font-size: 11px;
+  font-size: var(--fs-tiny);
   margin-top: 12px;
 }
 

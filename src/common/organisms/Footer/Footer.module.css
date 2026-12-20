@@ -6,8 +6,12 @@
 /* ── Footer wrapper ─────────────────────────────────────────────────────── */
 
 .footer {
-  padding: 64px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: var(--fs-footer);
+  line-height: var(--lh-body);
+  padding: 48px 0;
+  border-top: 1px solid rgba(var(--line-rgb), 0.1);
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Grid layout (4 → 2 → 1 columns) ───────────────────────────────────── */
@@ -79,9 +83,9 @@
 /* ── Description text ───────────────────────────────────────────────────── */
 
 .description {
-  font-size: 14px;
+  font-size: var(--fs-footer);
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   margin-bottom: 20px;
 }
 
@@ -100,26 +104,25 @@
 /* ── Column title ───────────────────────────────────────────────────────── */
 
 .columnTitle {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
   color: var(--text);
   margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-heading);
 }
 
 /* ── Column link ────────────────────────────────────────────────────────── */
 
 .columnLink {
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: var(--fs-footer);
+  color: var(--text);
   text-decoration: none;
 }
 
 /* ── Bottom bar (copyright) ─────────────────────────────────────────────── */
 
 .bottomBar {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(var(--line-rgb), 0.1);
   padding-top: 24px;
   display: flex;
   flex-wrap: wrap;
@@ -129,7 +132,7 @@
 }
 
 .copyright {
-  font-size: 12.5px;
+  font-size: var(--fs-footer);
   color: var(--text-secondary);
 }
 

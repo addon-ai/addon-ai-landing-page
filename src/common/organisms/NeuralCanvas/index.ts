@@ -1,1 +1,0 @@
-export { NeuralCanvas } from './NeuralCanvas'

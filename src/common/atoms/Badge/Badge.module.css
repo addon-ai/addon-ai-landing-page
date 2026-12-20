@@ -11,16 +11,15 @@
   gap: 8px;
   padding: 8px 20px;
   border-radius: 999px;
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
 }
 
 .badge span {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
 }
 
 /* ── Dot indicator ──────────────────────────────────────────────────────── */

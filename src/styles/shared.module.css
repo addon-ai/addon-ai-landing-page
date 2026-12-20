@@ -7,10 +7,10 @@
 /* ── Layout ─────────────────────────────────────────────────────────────── */
 
 .wrap {
-  width: min(100%, 1200px);
-  max-width: 1200px;
+  width: min(100%, 1240px);
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 32px);
+  padding: 0 clamp(20px, 4vw, 40px);
 }
 
 @media (max-width: 640px) {
@@ -49,230 +49,44 @@
   background-clip: text;
 }
 
-/* ── Glassmorphism: bisel variant ───────────────────────────────────────── */
+/* ── Glass surfaces (DAL: flat fill, hairline, small shadow) ────────────── */
 
-.glassBisel {
-  background: rgba(255, 255, 255, 0.055);
-  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
-  backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
-  border-radius: 26px;
-  border: none;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
-    inset 1px 0 0 rgba(255, 255, 255, 0.07),
-    inset -1px 0 0 rgba(255, 255, 255, 0.04),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1),
-    0 28px 70px rgba(0, 0, 0, 0.32),
-    0 8px 18px rgba(0, 0, 0, 0.16);
+.glassBisel,
+.liquidGlass,
+.liquidGlassStrong,
+.liquidGlassSubtle {
+  background: var(--card);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+  border: 1px solid var(--card-edge);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-card);
   position: relative;
   overflow: hidden;
-}
-
-.glassBisel::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 6%;
-  right: 6%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28) 20%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.28) 80%, transparent);
-  pointer-events: none;
-  z-index: 3;
-}
-
-[data-theme='light'] .glassBisel::after {
-  display: none;
-}
-
-[data-theme='light'] .glassBisel {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.05);
-}
-
-/* ── Glassmorphism: liquid variants ─────────────────────────────────────── */
-
-.liquidGlass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.08) 100%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  border-radius: 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.liquidGlass::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.04) 40%, transparent 50%);
-  pointer-events: none;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.liquidGlass:hover::before {
-  transform: translateX(30%);
-}
-
-[data-theme='light'] .liquidGlass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.8) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.04);
-}
-
-.liquidGlassStrong {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.12) 100%);
-  -webkit-backdrop-filter: blur(40px) saturate(200%);
-  backdrop-filter: blur(40px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  border-radius: 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.liquidGlassStrong::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 100%;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.04) 40%, transparent 50%);
-  pointer-events: none;
-  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.liquidGlassStrong:hover::before {
-  transform: translateX(30%);
-}
-
-[data-theme='light'] .liquidGlassStrong {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.9) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.06);
 }
 
 .liquidGlassSubtle {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
-}
-
-[data-theme='light'] .liquidGlassSubtle {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-pill);
 }
 
 /* ── Card hover ─────────────────────────────────────────────────────────── */
 
 .cardHover {
-  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.25s;
 }
 
 .cardHover:hover {
-  transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(6, 182, 212, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -30px rgba(var(--line-rgb), 0.45);
 }
 
-[data-theme='light'] .cardHover:hover {
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(8, 145, 178, 0.08);
-}
-
-/* ── Refraction layer (used inside glass elements) ──────────────────────── */
-
-.refractLayer {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  overflow: hidden;
-  background: radial-gradient(circle 140px at var(--rx, 50%) var(--ry, 50%), rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 70%);
-  mix-blend-mode: overlay;
-}
-
-/* ── Glow layers (positioned inside glass elements) ─────────────────────── */
-
-.glowAurora {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: conic-gradient(
-    from var(--angle, 0deg) at 50% 50%,
-    rgba(6, 182, 212, 0.20) 0deg,
-    rgba(34, 197, 94, 0.12) 60deg,
-    rgba(6, 182, 212, 0.05) 120deg,
-    transparent 150deg,
-    transparent 210deg,
-    rgba(168, 85, 247, 0.05) 240deg,
-    rgba(6, 182, 212, 0.12) 300deg,
-    rgba(6, 182, 212, 0.20) 360deg
-  );
-  mask: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), transparent 25%, #000 65%, #000 100%);
-  -webkit-mask: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), transparent 25%, #000 65%, #000 100%);
-}
-
-.glowCore {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(circle 160px at var(--gx, 50%) var(--gy, 50%), rgba(6, 182, 212, 0.07) 0%, rgba(34, 197, 94, 0.03) 35%, transparent 65%);
-  mix-blend-mode: screen;
-}
-
+/* DAL has no refraction or glow layers; the markup stays, the effect is off. */
+.refractLayer,
+.glowAurora,
+.glowCore,
 .glowRim {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  background: radial-gradient(300px circle at var(--gx, 50%) var(--gy, 50%), rgba(6, 182, 212, 0.10) 0%, rgba(34, 197, 94, 0.05) 25%, transparent 60%);
+  display: none;
 }
-
-/* ── Hover state — make glow + refract layers visible ──────────────────── */
-/* Target via data-glass attribute for robust CSS Modules cross-class matching */
-.glassBisel:hover .refractLayer,
-.liquidGlass:hover .refractLayer,
-.liquidGlassStrong:hover .refractLayer,
-.glassBisel:hover .glowAurora,
-.liquidGlass:hover .glowAurora,
-.liquidGlassStrong:hover .glowAurora,
-.glassBisel:hover .glowCore,
-.liquidGlass:hover .glowCore,
-.liquidGlassStrong:hover .glowCore,
-.glassBisel:hover .glowRim,
-.liquidGlass:hover .glowRim,
-.liquidGlassStrong:hover .glowRim {
-  opacity: 1;
-}
-
-/* Light mode: reduce glow intensity */
-[data-theme='light'] .glowAurora { opacity: 0 !important; }
-[data-theme='light'] .glowCore,
-[data-theme='light'] .glowRim { opacity: 0.45; }
 
 /* ── Responsive grid columns ────────────────────────────────────────────── */
 
@@ -318,19 +132,18 @@
   gap: 8px;
   padding: 8px 20px;
   border-radius: 999px;
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
   max-width: 100%;
   white-space: normal;
   text-align: center;
 }
 
 .badge span {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
 }
 
 /* ── Badge de sección unificado: gradiente liquid glass (cyan → blue → emerald),
@@ -370,8 +183,8 @@
   background: rgba(113, 231, 255, 0.3);
   color: #66e8ff;
   padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 13px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -386,7 +199,7 @@
   margin-top: -2rem;
 }
 
-/* ── Gradient text weight override — bold only gradient spans inside headings ── */
+/* ── Gradient words inherit the heading weight ─────────────────────────── */
 
 :global(h1) .gradientText,
 :global(h2) .gradientText,
@@ -400,23 +213,12 @@
 :global(h4) .gradientTextAlt,
 :global(h5) .gradientTextAlt,
 :global(h6) .gradientTextAlt {
-  font-weight: 800 !important;
+  font-weight: inherit;
 }
 
-/* ── Liquid card morph animation ─────────────────────────────────────────── */
-
+/* Kept as a hook for cards; DAL cards do not morph. */
 .liquidCard {
-  animation: liquidMorph 8s ease-in-out infinite;
-}
-
-.liquidCard:nth-child(2) { animation-delay: -2s; }
-.liquidCard:nth-child(3) { animation-delay: -4s; }
-.liquidCard:nth-child(4) { animation-delay: -6s; }
-
-/* Pause liquid morph on hover so border-radius doesn't change the hit-test
-   area, which was causing the :hover state to be lost mid-hover. */
-.liquidCard:hover {
-  animation-play-state: paused;
+  border-radius: var(--radius-card);
 }
 
 /* ── Popular badge ──────────────────────────────────────────────────────── */
@@ -429,62 +231,37 @@
   background: linear-gradient(135deg, var(--cyan), var(--emerald));
   border-radius: 999px;
   padding: 6px 18px;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--fs-tiny);
+  font-weight: var(--fw-medium);
   color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: normal;
   white-space: nowrap;
   z-index: 10;
   box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35), 0 2px 6px rgba(16, 185, 129, 0.25);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
   max-width: calc(100% - 24px);
   white-space: normal;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
-.decorativeCanvas {
-  pointer-events: none;
-}
-
 @media (hover: none), (max-width: 768px) {
   .cardHover:hover {
     transform: none;
   }
-
-  /* Cheaper glass on touch: keep the material, drop the extra blur cost. */
-  .glassBisel,
-  .liquidGlass,
-  .liquidGlassStrong,
-  .liquidGlassSubtle {
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    backdrop-filter: blur(12px) saturate(150%);
-  }
-
-  /* Background motion (HeroBlobs glow + NeuralCanvas network) now runs on
-     tablet and phone. Both are cheap: 4 radial gradients and 60 nodes.
-     prefers-reduced-motion below still turns them off. */
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .cardHover,
-  .liquidCard,
   .floatLogo,
-  .dot,
-  .liquidGlass::before,
-  .liquidGlassStrong::before {
+  .dot {
     animation: none;
     transition: none;
   }
 
   .cardHover:hover {
     transform: none;
-  }
-
-  .decorativeCanvas {
-    display: none;
   }
 
   .glassBisel,

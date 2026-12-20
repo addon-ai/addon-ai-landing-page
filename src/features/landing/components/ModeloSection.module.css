@@ -25,8 +25,7 @@
 }
 
 .title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 700;
+  font-size: var(--fs-h2);
   color: var(--text);
   margin-bottom: 16px;
 }
@@ -38,7 +37,7 @@
 
 .stepNumber {
   font-size: 36px;
-  font-weight: 800;
+  font-weight: var(--fw-medium);
   opacity: 0.32;
   margin-bottom: 16px;
 }
@@ -54,16 +53,16 @@
 }
 
 .stepTitle {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-h3-sm);
+  font-weight: var(--fw-medium);
   color: var(--text);
   margin-bottom: 8px;
 }
 
 .stepDesc {
-  font-size: 13px;
+  font-size: var(--fs-body-sm);
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: var(--lh-body);
 }
 
 .card > * {

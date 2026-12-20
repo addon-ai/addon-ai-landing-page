@@ -1,5 +1,4 @@
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 import shared from '@/styles/shared.module.css'
 import styles from './PilaresSection.module.css'
 
@@ -46,8 +45,6 @@ export function PilaresSection() {
 
   return (
     <section id="pilares" className={styles.section}>
-      <HeroBlobs />
-
       <div className={shared.wrap}>
         <div className={styles.header}>
           <div

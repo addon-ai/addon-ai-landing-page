@@ -1,1 +1,0 @@
-export { HeroBlobs } from './HeroBlobs'

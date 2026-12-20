@@ -1,7 +1,6 @@
 import shared from '@/styles/shared.module.css'
 import styles from './ModeloSection.module.css'
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 
 const STEPS = [
   { num: '01', title: 'Discovery', desc: 'Talleres de requerimientos y NFRs.', color: 'var(--cyan)', bg: 'rgba(6,182,212,0.12)',
@@ -20,8 +19,6 @@ export function ModeloSection() {
 
   return (
     <section id="modelo" className={styles.section}>
-      <HeroBlobs />
-
       <div className={shared.wrap}>
         <div className={styles.header}>
           <div ref={badgeRef as React.RefObject<HTMLDivElement>} className={`${shared.reveal} ${shared.badge} ${styles.badge} ${shared.badgeGlassGradient} ${badgeVisible ? styles.revealed : ''}`}>
@@ -32,7 +29,7 @@ export function ModeloSection() {
         </div>
         <div ref={gridRef as React.RefObject<HTMLDivElement>} className={`${shared.cols4} ${shared.reveal} ${gridVisible ? styles.revealed : ''}`}>
           {STEPS.map((s) => (
-            <div key={s.num} className={`${shared.glassBisel} ${shared.cardHover} ${styles.card} liquid-card`} data-glass="bisel">
+            <div key={s.num} className={`${shared.glassBisel} ${shared.cardHover} ${styles.card}`} data-glass="bisel">
               <div className={shared.refractLayer} /><div className={shared.glowAurora} /><div className={shared.glowCore} /><div className={shared.glowRim} />
               <div className={styles.stepNumber} style={{ color: s.color }}>{s.num}</div>
               <div className={styles.stepIconWrap} style={{ background: s.bg }}>{s.icon}</div>

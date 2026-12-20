@@ -1,0 +1,13 @@
+.dither {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 780px;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}

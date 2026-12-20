@@ -1,4 +1,4 @@
-import { NeuralCanvas } from '@/common/organisms/NeuralCanvas'
+import { NetworkBackground } from '@/common/organisms/NetworkBackground'
 import { Navbar } from '@/common/organisms/Navbar'
 import { MobileMenu } from '@/common/organisms/MobileMenu'
 import { Footer } from '@/common/organisms/Footer'
@@ -29,16 +29,10 @@ export default function LandingPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const nav = document.querySelector('[data-nav="glass"]') as HTMLElement | null
       const navCta = document.getElementById('navCta') as HTMLElement | null
-      if (!nav) return
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light'
-
       if (window.scrollY > 50) {
-        nav.style.background = isLight ? '#FFFFFF' : 'rgba(5,10,20,0.85)'
-        if (navCta) navCta.style.display = 'inline-block'
+        if (navCta) navCta.style.display = 'inline-flex'
       } else {
-        nav.style.background = isLight ? '#FFFFFF' : 'rgba(5,10,20,0.6)'
         if (navCta) navCta.style.display = 'none'
       }
     }
@@ -48,7 +42,7 @@ export default function LandingPage() {
       if (window.innerWidth <= 768) {
         if (navCta) navCta.style.display = 'none'
       } else {
-        if (window.scrollY > 50 && navCta) navCta.style.display = 'inline-block'
+        if (window.scrollY > 50 && navCta) navCta.style.display = 'inline-flex'
       }
     }
 
@@ -106,7 +100,7 @@ export default function LandingPage() {
 
   return (
     <>
-      <NeuralCanvas />
+      <NetworkBackground />
       <Navbar showCasosSection={env.featureFlags.showCasosSection} />
       <MobileMenu showCasosSection={env.featureFlags.showCasosSection} />
       <main>

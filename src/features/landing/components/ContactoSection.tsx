@@ -1,5 +1,4 @@
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 import { Button } from '@/common/atoms/Button'
 import { useState } from 'react'
 import shared from '@/styles/shared.module.css'
@@ -46,8 +45,6 @@ export function ContactoSection() {
 
   return (
     <section id="contacto" className={styles.section}>
-      <HeroBlobs />
-
       <div className={shared.wrap}>
         <div ref={glassRef as React.RefObject<HTMLDivElement>} className={`${shared.glassBisel} ${shared.reveal} ${glassVisible ? styles.revealed : ''} ${styles.glassCard}`} data-glass="bisel">
           <div className={shared.refractLayer} /><div className={shared.glowAurora} /><div className={shared.glowCore} /><div className={shared.glowRim} />
@@ -93,9 +90,9 @@ export function ContactoSection() {
             <span className={styles.contactInfoIcon}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
             <span className={styles.contactInfoText}><span className={styles.contactInfoLabel}>Email</span><span className={styles.contactInfoValue}>jiliar.silgado@addonai.biz</span></span>
           </a>
-          <a href="tel:+573016733590" className={styles.contactInfoItem} aria-label="Llamar por teléfono">
+          <a href="tel:+573059253150" className={styles.contactInfoItem} aria-label="Llamar por teléfono">
             <span className={styles.contactInfoIcon}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <span className={styles.contactInfoText}><span className={styles.contactInfoLabel}>Teléfono</span><span className={styles.contactInfoValue}>+57 301 673 3590</span></span>
+            <span className={styles.contactInfoText}><span className={styles.contactInfoLabel}>Teléfono</span><span className={styles.contactInfoValue}>+57 305 9253150</span></span>
           </a>
           <div className={styles.contactInfoItem} aria-label="Ubicación">
             <span className={styles.contactInfoIcon}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>

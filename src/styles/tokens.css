@@ -1,3 +1,4 @@
+/* Type scale and surfaces mirror the DAL product landing (dal.addonai.biz). */
 :root {
   --bg: #050a14;
   --text: #e2e8f0;
@@ -7,7 +8,54 @@
   --emerald: #22c55e;
   --blue: #3b82f6;
   --violet: #a855f7;
-  --canvas-opacity: 0.35;
+
+  /* Typography */
+  --font-sans: 'Google Sans', 'Helvetica Neue', Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fs-h1: clamp(42px, 6.2vw, 84px);
+  --fs-h2-cta: clamp(38px, 5.2vw, 70px);
+  --fs-h2: clamp(32px, 4.2vw, 54px);
+  --fs-h3-lg: 27px;
+  --fs-h3: 23px;
+  --fs-h3-sm: 19px;
+  --fs-stat: clamp(40px, 4vw, 54px);
+  --fs-lede: 19px;
+  --fs-body: 17px;
+  --fs-body-sm: 16.5px;
+  --fs-nav: 16px;
+  --fs-footer: 15.5px;
+  --fs-secondary: 15px;
+  --fs-small: 14px;
+  --fs-tiny: 12px;
+  --lh-h1: 1.02;
+  --lh-h2: 1.08;
+  --lh-h3: 1.35;
+  --lh-lede: 1.5;
+  --lh-body: 1.55;
+  --ls-heading: -0.025em;
+
+  /* Surfaces (DAL liquid glass) */
+  --card: rgba(30, 41, 59, 0.55);
+  --card-bar: rgba(30, 41, 59, 0.92);
+  --card-solid: rgba(30, 41, 59, 0.94);
+  --card-edge: rgba(51, 65, 85, 0.6);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --card-blur: blur(14px) saturate(1.4);
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --line-rgb: 148, 178, 214;
+  --soft: rgba(255, 255, 255, 0.055);
+  --panel: #0a1224;
+
+  /* Actions */
+  --cta-bg: linear-gradient(110deg, #06b6d4, #22c55e);
+  --cta-bg-hover: linear-gradient(110deg, #22d3ee, #4ade80);
+  --cta-text: #ffffff;
+
+  /* Background canvas */
+  --net: 0, 212, 255;
+  --blob: 2.8;
 }
 
 [data-theme='light'] {
@@ -15,5 +63,16 @@
   --text: #1e293b;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --canvas-opacity: 0.2;
+
+  --card: rgba(250, 249, 249, 0.55);
+  --card-bar: rgba(250, 249, 249, 0.84);
+  --card-solid: rgba(250, 249, 249, 0.92);
+  --card-edge: rgba(208, 220, 232, 0.6);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --line-rgb: 30, 41, 59;
+  --soft: rgba(255, 255, 255, 0.72);
+  --panel: #0b1426;
+
+  --net: 120, 180, 230;
+  --blob: 2.4;
 }

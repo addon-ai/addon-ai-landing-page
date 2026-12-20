@@ -9,6 +9,7 @@
   padding: 9rem 0;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .wrapInner {
@@ -22,23 +23,22 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(470px, 1.4fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
 }
 
 .heroTitle {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-size: var(--fs-h1);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-h1);
   margin-bottom: 24px;
-  font-family: 'Plus Jakarta Sans', -apple-system, 'Helvetica Neue', sans-serif;
-  font-weight: 200;
+  font-weight: var(--fw-medium);
 }
 
 .subtitle {
-  font-size: 17px;
-  line-height: 1.8;
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
   color: var(--text-secondary);
   margin-bottom: 40px;
   max-width: 520px;
@@ -62,21 +62,24 @@
 }
 
 .statValue {
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-regular);
   color: var(--text);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .statLabel {
-  font-size: 12.5px;
+  font-size: var(--fs-secondary);
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .statDivider {
   width: 1px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--line-rgb), 0.14);
 }
 
 /* ── Hero visual area (desktop) ──────────────────────────────────────────── */
@@ -125,7 +128,7 @@
 
 .floatBadge {
   position: absolute;
-  border-radius: 20px;
+  border-radius: 18px;
   padding: 16px 21px;
   display: flex;
   align-items: center;
@@ -163,13 +166,13 @@
 }
 
 .badgeLabel {
-  font-size: 10px;
+  font-size: var(--fs-tiny);
   color: var(--text-muted);
 }
 
 .badgeValue {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .badgeValueEmerald {
@@ -217,7 +220,7 @@
     align-items: center;
     justify-content: center;
     /* Same treatment as the desktop floating logo: no surface, no card.
-       The HeroBlobs canvas already renders the soft brand glow behind it. */
+       The animated page backdrop shows through behind it. */
     margin: 0 auto 2.5rem;
     animation: float 6s ease-in-out infinite;
   }
@@ -226,7 +229,7 @@
     margin: 0;
   }
   .statValue {
-    font-size: 1.5rem;
+    font-size: 32px;
   }
   .statDivider {
     height: 32px;

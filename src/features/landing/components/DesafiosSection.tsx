@@ -1,5 +1,4 @@
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 import { ChallengeCard } from '@/common/molecules/ChallengeCard'
 import shared from '@/styles/shared.module.css'
 import styles from './DesafiosSection.module.css'
@@ -62,8 +61,6 @@ export function DesafiosSection() {
 
   return (
     <section id="desafios" className={styles.section}>
-      <HeroBlobs />
-
       <div className={`${shared.wrap} ${styles.content}`}>
         <div className={styles.header}>
           <div

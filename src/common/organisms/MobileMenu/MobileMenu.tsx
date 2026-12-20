@@ -79,7 +79,7 @@ export function MobileMenu({ showCasosSection, onNavClick }: MobileMenuProps) {
             href="#contacto"
             variant="primary"
             onClick={handleClose}
-            style={{ display: 'block', textAlign: 'center', textDecoration: 'none', width: '100%' }}
+            style={{ display: 'flex', textAlign: 'center', textDecoration: 'none', width: '100%' }}
           >
             Solicita tu diagnóstico gratuito
           </Button>

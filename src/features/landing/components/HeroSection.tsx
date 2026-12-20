@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { animate } from 'animejs'
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
 import { useCounter } from '../hooks/useCounter'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
+import { DitherBanner } from '@/common/organisms/DitherBanner'
 import { Button } from '@/common/atoms/Button'
 import shared from '@/styles/shared.module.css'
 import styles from './HeroSection.module.css'
@@ -251,7 +251,7 @@ export function HeroSection() {
 
   return (
     <section ref={sectionRef} className={`min-h-screen flex items-center ${styles.section}`}>
-      <HeroBlobs />
+      <DitherBanner />
 
       <div className={`${shared.wrap} ${styles.wrapInner}`}>
         <div className={styles.heroGrid}>

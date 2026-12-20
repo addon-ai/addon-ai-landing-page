@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: var(--fs-h2);
   color: #fff;
   margin-bottom: 16px;
 }
@@ -39,7 +39,7 @@
 .panel {
   display: grid;
   overflow: hidden;
-  border-radius: 32px;
+  border-radius: var(--radius-card);
 }
 
 .panelLeftImage {
@@ -83,9 +83,9 @@
 
 .tagBadge {
   padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   color: #fff;
 }
 
@@ -105,14 +105,12 @@
 
 .panelContent {
   padding: 48px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.055);
-  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
-  backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
+  color: var(--text);
+  background: transparent;
 }
 
 .panelContent .text {
-  color: #dde5ef;
+  color: var(--text-secondary);
 }
 
 .panelIconWrap {
@@ -127,10 +125,10 @@
 }
 
 .sectorName {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--fs-h3-lg);
+  font-weight: var(--fw-medium);
   margin-bottom: 20px;
-  color: #fff;
+  color: var(--text);
 }
 
 /* Desktop: header keeps the original vertical stack (icon on top, then the
@@ -148,50 +146,23 @@
 }
 
 .subtitle {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-small);
   display: block;
   margin-bottom: 8px;
 }
 
 .text {
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body);
 }
 
 .textValue {
-  font-size: 15px;
+  font-size: var(--fs-body-sm);
   font-weight: 500;
 }
 
 [data-theme='light'] .title {
   color: var(--text);
-}
-
-[data-theme='light'] .panelContent {
-  background: rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
-  backdrop-filter: blur(36px) saturate(180%) brightness(1.06);
-  color: var(--text);
-}
-
-[data-theme='light'] .panelContent .text {
-  color: var(--text-secondary);
-}
-
-[data-theme='light'] .sectorName {
-  color: var(--text);
-}
-
-/* ── Light mode: no white ring on the cards; depth comes from shadow ──────── */
-
-[data-theme='light'] .panelLeftImage,
-[data-theme='light'] .panelRightImage {
-  border: none !important;
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.38),
-    0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
 .revealed {

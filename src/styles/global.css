@@ -1,8 +1,6 @@
+@import './fonts.css';
 @import './tokens.css';
 @import './animations.css';
-
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
 
 *,
 *::before,
@@ -17,9 +15,9 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', -apple-system, 'Helvetica Neue', sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
@@ -27,8 +25,40 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Sora', 'DM Sans', sans-serif !important;
-  font-weight: 200 !important;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+small {
+  font-size: var(--fs-tiny);
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #bbfcea;
+  color: #0b1f3a;
 }
 
 section {
@@ -50,16 +80,4 @@ section {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(6, 182, 212, 0.5);
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: clamp(2rem, 8vw, 3rem) !important;
-  }
-}
-
-@media (max-width: 640px) {
-  h1 {
-    line-height: 1.1 !important;
-  }
 }

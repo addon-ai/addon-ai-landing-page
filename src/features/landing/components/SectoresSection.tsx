@@ -1,5 +1,4 @@
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 import { GlassCard } from '@/common/molecules/GlassCard'
 import shared from '@/styles/shared.module.css'
 import styles from './SectoresSection.module.css'
@@ -47,8 +46,6 @@ export function SectoresSection() {
 
   return (
     <section id="sectores" className={styles.section}>
-      <HeroBlobs />
-
       <div className={`${shared.wrap} ${styles.content}`}>
         <div className={styles.header}>
           <div ref={badgeRef as React.RefObject<HTMLDivElement>} className={`${shared.reveal} ${shared.badge} ${shared.badgeGlassGradient} ${badgeVisible ? styles.revealed : ''} ${styles.badge}`}>

@@ -1,5 +1,4 @@
 import { useScrollReveal } from '@/common/hooks/useScrollReveal'
-import { HeroBlobs } from '@/common/organisms/HeroBlobs'
 import shared from '@/styles/shared.module.css'
 import styles from './ComparativaSection.module.css'
 
@@ -8,8 +7,6 @@ export function ComparativaSection() {
 
   return (
     <section className={styles.section}>
-      <HeroBlobs />
-
       <div className={shared.wrap}>
         <div className={styles.header}>
           <div className={`${shared.reveal} ${shared.revealed} ${shared.badge} ${shared.badgeGlassGradient} ${styles.badge}`}>
