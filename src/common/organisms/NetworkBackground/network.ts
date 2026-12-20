@@ -15,7 +15,7 @@ export interface Network {
   draw: (time: number, still: boolean, mouse: { x: number; y: number }) => void;
 }
 
-/** Animated backdrop: colour glows, a 60px grid, dots near the cursor and drifting particles. */
+/** Animated backdrop: colour glows, dots near the cursor and drifting particles. */
 export function createNetwork(canvas: HTMLCanvasElement): Network | null {
   const g = canvas.getContext('2d');
   if (!g) return null;
@@ -36,13 +36,6 @@ export function createNetwork(canvas: HTMLCanvasElement): Network | null {
       r: 1.4 + Math.random() * 1.4,
       p: Math.random() * 6.3,
     }));
-  };
-  const line = (x1: number, y1: number, x2: number, y2: number, a: number): void => {
-    g.strokeStyle = `rgba(${tone},${a})`;
-    g.beginPath();
-    g.moveTo(x1, y1);
-    g.lineTo(x2, y2);
-    g.stroke();
   };
   const dot = (x: number, y: number, r: number, color: string): void => {
     g.fillStyle = color;
@@ -68,14 +61,11 @@ export function createNetwork(canvas: HTMLCanvasElement): Network | null {
     blob(width * (0.74 + Math.cos(k) * 0.07), height * (0.3 + Math.sin(k * 0.7) * 0.08), 420, '34,197,94', 0.13);
     blob(width * (0.18 + Math.sin(k * 0.8) * 0.07), height * (0.55 + Math.cos(k) * 0.1), 380, '6,182,212', 0.11);
     blob(width * (0.6 + Math.cos(k * 0.6) * 0.1), height * (0.88 + Math.sin(k) * 0.05), 340, '168,85,247', 0.13);
-    g.lineWidth = 0.5;
-    for (let x = 0; x < width; x += STEP) line(x + 0.5, 0, x + 0.5, height, 0.045);
-    for (let y = 0; y < height; y += STEP) line(0, y + 0.5, width, y + 0.5, 0.045);
     for (let x = STEP; x < width; x += STEP) {
       for (let y = STEP; y < height; y += STEP) {
         const n = Math.max(0, 1 - Math.hypot(mouse.x - x, mouse.y - y) / REACH);
         const lit = light && n > 0;
-        const color = `rgba(${lit ? '8,145,178' : tone},${0.07 + n * (lit ? 0.38 : 0.12)})`;
+        const color = `rgba(${lit ? '8,145,178' : tone},${n * (lit ? 0.45 : 0.19)})`;
         dot(x, y, 1 + n * (lit ? 1.4 : 1), color);
       }
     }
