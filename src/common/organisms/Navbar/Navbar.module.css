@@ -3,32 +3,21 @@
    Part of the CSS Modules migration (PR #3).
    ========================================================================== */
 
-/* ── Nav glass (floating liquid glass bar, same spec as the DAL landing) ─── */
+/* ── Nav glass (fixed header) ───────────────────────────────────────────── */
 
 .navGlass {
   position: fixed;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  height: 64px;
-  max-width: 1240px;
-  margin: 0 auto;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--glass-edge);
+  height: 73px;
   background: var(--glass-sheen), var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
+  border-bottom: 1px solid var(--glass-edge);
   transition: background-color 0.3s;
-}
-
-@media (max-width: 640px) {
-  .navGlass {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-  }
+  box-shadow: var(--glass-shadow);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -45,34 +34,26 @@
   }
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-}
-
-.brand img {
-  width: 36px;
-  height: auto;
-}
-
-[data-theme='dark'] .brand img {
-  filter: brightness(0) invert(1);
-}
-
-/* ── Inner row: brand, links, actions ───────────────────────────────────── */
+/* ── Inner wrapper (wrap + flex) ────────────────────────────────────────── */
 
 .navInner {
   height: 100%;
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 0 10px 0 16px;
+  justify-content: center;
+}
+
+/* ── Center section (links + actions) ───────────────────────────────────── */
+
+.navCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 32px;
+  padding-right: 40px;
 }
 
 /* ── Desktop nav links ──────────────────────────────────────────────────── */
@@ -80,8 +61,22 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 32px);
-  white-space: nowrap;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .navCenter {
+    padding-right: 12px;
+    gap: 16px;
+  }
+  .navActions {
+    gap: 8px;
+  }
+  .themeBtn {
+    margin-left: 0;
+  }
 }
 
 /* Drawer regime, kept in sync with the toggle block below: everything under
@@ -159,6 +154,10 @@
   justify-content: center;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
   flex-shrink: 0;
+}
+
+.themeBtn {
+  margin-left: 24px;
 }
 
 .themeBtn:hover {

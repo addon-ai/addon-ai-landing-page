@@ -17,46 +17,33 @@
   display: block;
 }
 
-/* ── Menu panel (floating glass panel under the header inset) ───────────── */
+/* ── Menu panel (slide-in from right) ───────────────────────────────────── */
 
 .menuContent {
   position: fixed;
-  top: 12px;
-  right: 12px;
-  width: min(320px, calc(100% - 24px));
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
+  top: 0;
+  right: 0;
+  width: min(300px, 100vw);
+  height: 100vh;
+  max-height: 100dvh;
   z-index: 60;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-12px);
-  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s, visibility 0s 0.3s;
-  padding: 68px clamp(20px, 6vw, 32px) 24px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  padding: 72px clamp(20px, 6vw, 32px) 32px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: clamp(18px, 4vh, 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  border-radius: 0;
 }
 
 .menuOpen {
-  visibility: visible;
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+  transform: translateX(0);
 }
 
-@media (max-width: 640px) {
-  .menuContent {
-    top: 8px;
-    right: 8px;
-    width: calc(100% - 16px);
-    max-height: calc(100dvh - 16px);
-  }
-}
-
+/* Liquid glass material; the drawer keeps its shape. */
 [data-theme] .menuContent {
-  border-radius: 22px;
   border-color: var(--glass-edge);
   background: var(--glass-sheen), var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -124,8 +111,7 @@
 /* ── Divider above the CTA ──────────────────────────────────────────────── */
 
 .menuDivider {
-  margin-top: 8px;
-  padding-top: 16px;
+  padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -133,3 +119,12 @@
 [data-theme='light'] .menuDivider {
   border-top-color: rgba(22, 58, 101, 0.14);
 }
+
+/* ── Tablets ──────────────────────────────────────────────────────────────
+   No tablet-specific rules on purpose: the drawer that opens on a tablet is
+   the same component the phone opens, so it must look identical. A previous
+   block overrode link size (16px), CTA size (12px) and stranded the CTA at the
+   bottom with margin-top:auto, which on a 1067px-tall screen left a dead gap
+   above it and a comically small button on a 12" panel. The Navbar decides WHO
+   gets the drawer; this file decides how it looks, and the answer is the same
+   for every size. */

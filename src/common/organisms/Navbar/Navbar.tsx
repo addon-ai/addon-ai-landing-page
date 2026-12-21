@@ -2,6 +2,7 @@ import { useThemeStore } from '@/features/landing/store/useThemeStore'
 import { useMenuStore } from '@/features/landing/store/useMenuStore'
 import { useSmoothScroll } from '@/common/hooks/useSmoothScroll'
 import { Button } from '@/common/atoms/Button'
+import shared from '@/styles/shared.module.css'
 import styles from './Navbar.module.css'
 
 const NAV_LINKS = [
@@ -34,10 +35,8 @@ export function Navbar({ showCasosSection }: NavbarProps) {
 
   return (
     <nav className={styles.navGlass} data-nav="glass">
-      <div className={styles.navInner}>
-          <a href="#inicio" className={styles.brand} onClick={(e) => handleNavClick(e, '#inicio')}>
-            <img src="/logos/logo-icon-primary-compact.svg" alt="Addon.ai, inicio" width={36} height={23} />
-          </a>
+      <div className={`${shared.wrap} ${styles.navInner}`}>
+        <div className={styles.navCenter}>
           {/* Desktop nav */}
           <div className={styles.desktopNav}>
             {visibleNavLinks.map((link) => (
@@ -81,6 +80,7 @@ export function Navbar({ showCasosSection }: NavbarProps) {
               </svg>
             </button>
           </div>
+        </div>
       </div>
     </nav>
   )
