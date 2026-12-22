@@ -3,7 +3,6 @@ import { useMenuStore } from '@/features/landing/store/useMenuStore'
 import { useSmoothScroll } from '@/common/hooks/useSmoothScroll'
 import { Button } from '@/common/atoms/Button'
 import shared from '@/styles/shared.module.css'
-import { DAL_URL } from '@/infrastructure/config/dal'
 import styles from './Navbar.module.css'
 
 const NAV_LINKS = [
@@ -82,20 +81,6 @@ export function Navbar({ showCasosSection }: NavbarProps) {
             </button>
           </div>
         </div>
-
-        <a
-          href={DAL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.tryDal}
-          aria-label="Prueba DAL 7 días gratis (se abre en una pestaña nueva)"
-        >
-          <svg className={styles.tryDalIcon} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
-          </svg>
-          <span>Prueba DAL</span>
-          <span className={styles.tryDalChip}>7 días gratis</span>
-        </a>
       </div>
     </nav>
   )

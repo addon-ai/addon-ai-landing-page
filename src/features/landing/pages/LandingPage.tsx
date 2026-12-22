@@ -14,7 +14,7 @@ import { ComparativaSection } from '../components/ComparativaSection'
 import { PlanesSection } from '../components/PlanesSection'
 import { CompromisoSection } from '../components/CompromisoSection'
 import { ModeloSection } from '../components/ModeloSection'
-import { DalInviteModal } from '../components/DalInviteModal'
+import { DalInviteSection } from '../components/DalInviteSection'
 import { ContactoSection } from '../components/ContactoSection'
 import { useEffect } from 'react'
 import { useThemeStore } from '../store/useThemeStore'
@@ -117,10 +117,10 @@ export default function LandingPage() {
         <PlanesSection />
         {env.featureFlags.showImpactoOds && <CompromisoSection />}
         <ModeloSection />
+        <DalInviteSection />
         <ContactoSection />
       </main>
       <Footer />
-      <DalInviteModal />
     </>
   )
 }
