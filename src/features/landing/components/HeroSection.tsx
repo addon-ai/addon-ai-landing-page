@@ -7,6 +7,28 @@ import { Button } from '@/common/atoms/Button'
 import shared from '@/styles/shared.module.css'
 import styles from './HeroSection.module.css'
 
+function HeroLogo() {
+  return (
+    <>
+      <img
+        src="/logos/logo-horizontal-full-dark.svg"
+        alt="Addon.ai"
+        width={445}
+        height={184}
+        className={`${styles.heroLogo} ${styles.logoOnDark}`}
+      />
+      <img
+        src="/logos/logo-horizontal-full-primary.svg"
+        alt=""
+        aria-hidden="true"
+        width={445}
+        height={184}
+        className={`${styles.heroLogo} ${styles.logoOnLight}`}
+      />
+    </>
+  )
+}
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const { ref: titleRef, isVisible: titleVisible } = useScrollReveal()
@@ -257,13 +279,7 @@ export function HeroSection() {
         <div className={styles.heroGrid}>
           <div>
             <div className={styles.heroVisualResponsive}>
-              <img
-                src="/logos/logo-horizontal-full-primary.svg"
-                alt="Addon.ai"
-                width={445}
-                height={184}
-                className={styles.heroLogo}
-              />
+              <HeroLogo />
             </div>
 
             <h1
@@ -321,13 +337,7 @@ export function HeroSection() {
           >
             <div className={styles.heroVisualInner}>
               <div className={`float-logo ${styles.floatLogo}`}>
-                <img
-                  src="/logos/logo-horizontal-full-primary.svg"
-                  alt="Addon.ai"
-                  width={445}
-                  height={184}
-                  className={styles.heroLogo}
-                />
+                <HeroLogo />
               </div>
             </div>
 

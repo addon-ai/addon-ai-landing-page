@@ -118,6 +118,19 @@
   filter: drop-shadow(0 1px 8px rgba(18, 210, 124, 0.12));
 }
 
+/* Dark theme (default) shows the light-ink logo; light theme shows the navy one. */
+.logoOnLight {
+  display: none;
+}
+
+[data-theme='light'] .logoOnDark {
+  display: none;
+}
+
+[data-theme='light'] .logoOnLight {
+  display: block;
+}
+
 /* ── Responsive logo (brand first, above the H1 at ≤1100px) ──────────────────── */
 
 .heroVisualResponsive {
