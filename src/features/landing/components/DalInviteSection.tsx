@@ -118,7 +118,7 @@ export function DalInviteSection() {
               ))}
             </ul>
             <div className={styles.actions}>
-              <Button href={DAL_URL} variant="primary" size="lg" target="_blank" rel="noopener noreferrer">Probar DAL 7 días gratis</Button>
+              <Button href={DAL_URL} variant="primary" size="lg" target="_blank" rel="noopener noreferrer">Ver detalles</Button>
             </div>
           </div>
           <div ref={graphRef as React.RefObject<HTMLDivElement>} className={`${shared.reveal} ${graphVisible ? styles.revealed : ''} ${styles.visual}`}>
